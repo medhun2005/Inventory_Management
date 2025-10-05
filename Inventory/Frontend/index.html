@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="E:\Ariel-Company-Flask\Inventory\styles.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="header-background"></div>
+                    <h1 class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-warehouse"></i>
+                        </div>
+                        InventoryPro
+                    </h1>
+                    <nav class="nav">
+                        <button class="nav-btn active" data-page="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Dashboard
+                        </button>
+                        <button class="nav-btn" data-page="products">
+                            <i class="fas fa-box"></i>
+                            Products
+                        </button>
+                        <button class="nav-btn" data-page="locations">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Locations
+                        </button>
+                        <button class="nav-btn" data-page="movements">
+                            <i class="fas fa-exchange-alt"></i>
+                            Movements
+                        </button>
+                        <button class="nav-btn" data-page="reports">
+                            <i class="fas fa-chart-bar"></i>
+                            Reports
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+<div id="toast" class="toast">
+    <span id="toastMessage"></span>
+</div>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Dashboard Page -->
+                <div id="dashboard" class="page active">
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <h2 class="hero-title">Inventory Management Dashboard</h2>
+                            <p class="hero-subtitle">Streamline your warehouse operations with real-time insights</p>
+                        </div>
+                        <div class="hero-image">
+                            <img src="https://images.pexels.com/photos/4481259/pexels-photo-4481259.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Modern warehouse" />
+                        </div>
+                    </div>
+                    
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h3>System Overview</h3>
+                            <p>Monitor your inventory performance and key metrics</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-card-bg"></div>
+                            <div class="stat-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalProducts">0</h3>
+                                <p>Total Products</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-bg"></div>
+                            <div class="stat-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalLocations">0</h3>
+                                <p>Total Locations</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-bg"></div>
+                            <div class="stat-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalMovements">0</h3>
+                                <p>Total Movements</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-card-bg"></div>
+                            <div class="stat-icon">
+                                <i class="fas fa-cubes"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3 id="totalStock">0</h3>
+                                <p>Total Stock Units</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-charts">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <div class="chart-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                            <h3>Recent Movements</h3>
+                            </div>
+                            <div id="recentMovements" class="recent-list">
+                                <!-- Recent movements will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Page -->
+                <div id="products" class="page">
+                    <div class="page-banner">
+                        <img src="https://images.pexels.com/photos/4481942/pexels-photo-4481942.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Product management" />
+                        <div class="page-banner-overlay">
+                            <h2>Product Management</h2>
+                            <p>Organize and track your entire product catalog</p>
+                        </div>
+                    </div>
+                    
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h3>All Products</h3>
+                            <p>Manage your product inventory</p>
+                        </div>
+                        <button class="btn btn-primary" id="addProductBtn">
+                            <i class="fas fa-plus"></i>
+                            Add Product
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                    <th>Current Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTable">
+                                <!-- Products will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Locations Page -->
+                <div id="locations" class="page">
+                    <div class="page-banner">
+                        <img src="https://images.pexels.com/photos/4481942/pexels-photo-4481942.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Warehouse locations" />
+                        <div class="page-banner-overlay">
+                            <h2>Location Management</h2>
+                            <p>Manage warehouses and storage facilities</p>
+                        </div>
+                    </div>
+                    
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h3>All Locations</h3>
+                            <p>Manage your storage locations</p>
+                        </div>
+                        <button class="btn btn-primary" id="addLocationBtn">
+                            <i class="fas fa-plus"></i>
+                            Add Location
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Location ID</th>
+                                    <th>Name</th>
+                                    <th>Address</th>
+                                    <th>Total Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="locationsTable">
+                                <!-- Locations will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Movements Page -->
+                <div id="movements" class="page">
+                    <div class="page-banner">
+                        <img src="https://images.pexels.com/photos/4481942/pexels-photo-4481942.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Product movements" />
+                        <div class="page-banner-overlay">
+                            <h2>Product Movements</h2>
+                            <p>Track all inventory transfers and transactions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h3>Movement History</h3>
+                            <p>View all product movements</p>
+                        </div>
+                        <button class="btn btn-primary" id="addMovementBtn">
+                            <i class="fas fa-plus"></i>
+                            Add Movement
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Movement ID</th>
+                                    <th>Date</th>
+                                    <th>Product</th>
+                                    <th>From</th>
+                                    <th>To</th>
+                                    <th>Quantity</th>
+                                    <th>Type</th>
+                                </tr>
+                            </thead>
+                            <tbody id="movementsTable">
+                                <!-- Movements will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+  <!-- Reports Page -->
+<div id="reports" class="page">
+    <!-- Banner Section -->
+    <div class="page-banner">
+        <img src="https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Analytics and reports" />
+        <div class="page-banner-overlay">
+            <h2>Stock Reports</h2>
+            <p>Comprehensive analytics and inventory insights</p>
+        </div>
+    </div>
+
+    <!-- Header & Refresh Button -->
+    <div class="page-header" style="display: flex; justify-content: space-between; align-items: center; margin: 2rem 0;">
+        <div class="page-header-content">
+            <h3 style="margin: 0 0 0.5rem 0;">Current Stock Levels</h3>
+            <p style="margin: 0; color: #555;">Real-time inventory status</p>
+        </div>
+        <button class="btn btn-secondary" id="refreshReports" style="padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer; background: #00c0ff; color: #fff; border: none;">
+            <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+    </div>
+
+    <!-- Table Section -->
+    <div class="table-container" style="overflow-x: auto; box-shadow: 0 2px 6px rgba(0,0,0,0.1); border-radius: 10px;">
+        
+        <p id="table-message" style="text-align: center; padding: 1rem; color: #888;">
+           <div id="report-list">Loading stock data...</div>
+            
+        </p>
+    </div>
+</div>
+
+    <!-- Modal for Forms -->
+    <div id="modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal Title</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Dynamic form content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
